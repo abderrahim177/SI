@@ -1,0 +1,139 @@
+/* DARK MODE BACKGROUND */
+.dark body{
+background: linear-gradient(135deg,#0f172a,#020617);
+}
+
+
+/* GAMING CARD EFFECT */
+.dark #image_slider > div{
+background:#1e293b;
+border:1px solid #334155;
+box-shadow:0 0 10px rgba(0,140,255,0.15);
+transition:all .3s;
+}
+
+.dark #image_slider > div:hover{
+transform:translateY(-5px);
+box-shadow:0 0 20px rgba(0,140,255,0.4);
+}
+
+
+/* NEON BUTTON EFFECT */
+.dark button{
+transition:all .3s;
+}
+
+.dark button:hover{
+box-shadow:0 0 10px #3b82f6,
+0 0 20px #3b82f6;
+}
+
+
+/* SIDEBAR STYLE */
+.dark section button{
+background:#1e293b;
+color:white;
+border:1px solid #334155;
+}
+
+.dark section button:hover{
+background:#2563eb;
+color:white;
+}
+.dark #Section_buttons{
+    background:linear-gradient(90deg,#020617,#0f172a);
+}
+.dark #panier_of_products{
+     background-color: #162036;
+}
+.dark #Header_of_panier{
+    background-color: #162036;
+}
+.dark .title{
+    color: white;
+    font-weight: 700;
+}
+.dark #pay_card:hover{
+    box-shadow:0 0 10px #0f230c,
+    0 0 20px #0f230c;
+}
+.dark #commander:hover{
+    box-shadow:0 0 10px #0f230c,
+    0 0 20px #0f230c;
+}
+.dark #close_cart{
+    color: white;
+}
+/* HEADER GLOW */
+.dark header{
+box-shadow:0 0 20px rgba(0,140,255,0.2);
+}
+.dark #product{
+    background-color: #334155;
+}
+.dark #category{
+    color: rgb(250, 80, 8);
+    font-weight: 600;
+}
+.dark #pyment_cart{
+    background-color: #1c273d;
+    color: white;
+}
+/* SEARCH INPUT */
+.dark #search_input{
+box-shadow:0 0 10px rgba(59,130,246,.3);
+}
+/* HEADER GAMING STYLE */
+.dark header{
+background:linear-gradient(90deg,#020617,#0f172a);
+border-bottom:1px solid #1e293b;
+box-shadow:0 0 25px rgba(0,140,255,0.25);
+}
+
+/* LOGO GLOW */
+.dark header h1{
+color:white;
+text-shadow:0 0 10px rgba(59,130,246,.6);
+}
+
+/* ICONS HEADER */
+.dark header i{
+color:#cbd5f5;
+transition:all .3s;
+}
+
+.dark header i:hover{
+color:#3b82f6;
+transform:scale(1.1);
+text-shadow:0 0 8px #3b82f6;
+}
+
+
+/* SEARCH BAR GAMING STYLE */
+.dark #search_input{
+background:#020617;
+border:1px solid #334155;
+color:white;
+box-shadow:
+0 0 10px rgba(59,130,246,.3),
+inset 0 0 5px rgba(59,130,246,.2);
+transition:all .3s;
+}
+
+/* FOCUS EFFECT */
+.dark #search_input:focus{
+border-color:#3b82f6;
+box-shadow:
+0 0 15px rgba(59,130,246,.6),
+inset 0 0 8px rgba(59,130,246,.4);
+}
+#Sing_Up:hover{
+    background-color: #1e293b;
+     box-shadow:0 0 10px #1e293b,
+    0 0 20px #1e293b;
+}
+#Login:hover{
+     background-color: #1e293b;
+     box-shadow:0 0 10px #1e293b,
+    0 0 20px #1e293b;
+}

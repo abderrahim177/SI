@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Botique de jeux</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <script>
+    tailwind.config = { darkMode: 'class' }
+    </script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="ThemMode.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&icon_names=swords" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/izitoast/dist/css/iziToast.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/izitoast/dist/js/iziToast.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/izitoast/dist/css/iziToast.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/izitoast/dist/js/iziToast.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <!-- SweetAlert2 -->
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<!-- Animate.css -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/izitoast/dist/css/iziToast.min.css">
+<script src="https://cdn.jsdelivr.net/npm/izitoast/dist/js/iziToast.min.js"></script>
+</head>
+<body class="bg-white dark:bg-gray-900 transition-colors duration-300">
+   <!-- Header -->
+
+   
+<header class="text-gray-600 dark:text-gray-200  flex justify-between w-full p-2 md:p-4 items-center bg-white shadow sticky top-0 z-10 backdrop-blur-lg  ">
+    <div class="flex items-center gap-2">
+    <h1 class="text-3xl font-bold text-gray-600">Game<span class="text-blue-600">Vault</span></h1>
+     <i class="fa-solid fa-gamepad text-5xl text-blue-600"></i>
+    </div>
+    <nav class="flex md:gap-6 gap-3 items-center"> 
+       <button id="theme_toggle" 
+        class="bg-gray-200 text-gray-700  px-3 py-1 rounded-lg hover:bg-gray-300 transition">
+        🌙
+        </button>
+        <i id="User" class="fa-solid fa-circle-user text-3xl text-gray-600 cursor-pointer"></i>
+        <!-- mn hna katbda form -->
+       
+        <div class="relative cursor-pointer">
+            <i id="cart_icon" class="fa-solid fa-bag-shopping text-3xl text-blue-500"></i>
+            <!-- Counter badge -->
+            <span id="cart_count" class="absolute -top-2 -right-2 bg-red-500 text-white text-xs px-2 rounded-full">0</span>
+        </div>
+    </nav>
+</header>
+<!-- Cart Modal -->
+<div id="cart_modal" class="hidden fixed inset-0 bg-black/40 backdrop-blur-sm flex justify-center items-center z-50">
+    <div id="panier_of_products" class="bg-white p-6 rounded-xl h-[80vh] md:w-[60%] w-[97%] flex flex-col justify-between">
+        <div class="overflow-y-scroll no-scrollbar ">
+            <div id="Header_of_panier" class="sticky top-0 z-10 bg-white py-[10px] md:w-[100%] ">
+            <div class="flex justify-end items-center relative">
+                <i id="close_cart" class="fa-solid fa-circle-xmark text-2xl text-gray-500 hover:text-gray-700 cursor-pointer absolute top-0 right-[4px]"></i>
+            </div>
+            <h2 class="title font-bold text-black text-[25px] mb-4">Mon Panier <i class="fa-solid fa-cart-shopping text-[30px] text-blue-500" ></i></h2>
+            </div>
+            <div id="cart_items" class="space-y-2 max-h-96">
+                <!-- items here -->
+            </div>
+        </div>
+
+        <div class="mt-4 flex justify-between items-center p-1 border-t">
+            <h3 class="text-2xl font-bold text-orange-600">Total: $<span id="cart_total">0</span></h3>
+
+            <div id="payment_modal" class="hidden fixed inset-0 bg-black/50 backdrop-blur-sm flex justify-center items-center z-50">
+                <div id="pyment_cart" class="bg-white p-6 rounded-xl w-96 max-w-[90%] flex flex-col gap-4 shadow-2xl relative">
+                    <i id="close_payment" class="title fa-solid fa-circle-xmark text-2xl text-gray-500 hover:text-gray-700 cursor-pointer absolute top-4 right-4"></i>
+
+                    <h2  class="title text-2xl font-bold text-gray-800 mb-4 border-b pb-2">
+                        💳 Paiement par Carte
+                    </h2>
+
+                    <!-- Cardholder Name -->
+                    <div class="flex flex-col">
+                        <label class="title mb-1 font-semibold text-gray-700">Nom sur la carte</label>
+                        <input type="text" placeholder="Ex: ABDE RAHIM" class="p-2 rounded border text-gray-800 text-[20px]  border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500"/>
+                    </div>
+
+                    <!-- Card Number -->
+                    <div class="flex flex-col">
+                        <label class="title mb-1 font-semibold text-gray-700">Numéro de la carte</label>
+                        <input type="text" placeholder="1234 5678 9012 3456" class="p-2 rounded border text-gray-800 text-[20px]  border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500"/>
+                    </div>
+
+                    <!-- Expiration Date & CVV -->
+                    <div class="flex gap-2">
+                        <div class="flex flex-col w-1/2">
+                            <label class="title mb-1 font-semibold text-gray-700">Date d'expiration</label>
+                            <input type="text" placeholder="MM/AA" class="p-2 rounded border border-gray-300 text-gray-800 text-[20px]  focus:outline-none focus:ring-2 focus:ring-blue-500"/>
+                        </div>
+                        <div class="flex flex-col w-1/2">
+                            <label class="title mb-1 font-semibold text-gray-700">CVV</label>
+                            <input type="text" placeholder="123" class="p-2 rounded border border-gray-300 text-gray-800 text-[20px] focus:outline-none focus:ring-2 focus:ring-blue-500"/>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex md:flex-row flex-col gap-3 md:items-baseline md:gap-[20px]">
+                <button id="pay_card" class="md:text-[20px] bg-green-500 text-white font-semibold py-2 px-3 rounded-lg shadow-lg hover:bg-green-600 transition-all">
+                    Payer Maintenant 💳
+                </button>
+                <button id="commander" class="mt-2 w-[200px] md:text-[20px] bg-green-600 text-white py-2 px-4 rounded hover:bg-green-700">Commander</button>
+            </div>
+        </div>
+    </div>
+</div>
+    <!-- Main -->
+    <main class="flex flex-col items-center mt-10 w-full  ">
+        <!-- Search -->
+         
+        <article class="w-[90%] mb-10 relative">
+    <input id="search_input" class=" text-lg bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-white placeholder:text-gray-500 rounded-md py-3 px-4 w-full md:w-[80%] md:ml-[9rem] focus:outline-none focus:ring-2 focus:ring-blue-500" type="text" placeholder=" 🔍 Search For Games . . .">
+</article>
+<!-- mn hna katbda form -->
+  <section id="form" class="hidden fixed inset-0 bg-black/60 backdrop-blur-md flex items-center justify-center z-50"> 
+
+<div class="relative w-full max-w-md backdrop-blur-xl bg-white/10 dark:bg-black/40 border border-white/20 rounded-2xl shadow-2xl p-8">
+
+<i id="close_Form" class="fa-solid fa-circle-xmark text-2xl text-gray-400 hover:text-white cursor-pointer absolute top-[10px] right-[12px]"></i>
+
+<!-- LOGIN FORM -->
+<form id="loginForm" class="space-y-5">
+
+<h2 class="text-3xl font-bold text-center text-white mb-6">
+🎮 Login
+</h2>
+
+<div>
+<label class="text-gray-200 text-sm mb-1 block">Email</label>
+<input type="email" placeholder="Enter your email"
+class="w-full px-4 py-3 rounded-lg bg-white/20 border border-white/20 text-white focus:ring-2 focus:ring-purple-500">
+</div>
+
+<div>
+<label class="text-gray-200 text-sm mb-1 block">Password</label>
+<input type="password" placeholder="Enter password"
+class="w-full px-4 py-3 rounded-lg bg-white/20 border border-white/20 text-white focus:ring-2 focus:ring-purple-500">
+</div>
+
+<button type="button" id="Login"
+class="w-full py-3 rounded-lg bg-gradient-to-r from-purple-600 to-indigo-600 text-white">
+Login
+</button>
+
+<p class="text-center text-gray-300 text-sm">
+Don't have an account ?
+<a id="showRegister" class="text-purple-400 cursor-pointer">Sign up</a>
+</p>
+
+</form>
+
+<!-- REGISTER FORM -->
+<form id="registerForm" class="space-y-5 hidden">
+
+<h2 class="text-3xl font-bold text-center text-white mb-6">
+🎮 Register
+</h2>
+<div>
+<label class="text-gray-200 text-sm">First Name</label>
+<input type="text" placeholder="Enter username"
+class="w-full px-4 py-3 rounded-lg bg-white/20 border border-white/20 text-white">
+</div>
+<div>
+<label class="text-gray-200 text-sm">Last Name</label>
+<input type="text" placeholder="Enter username"
+class="w-full px-4 py-3 rounded-lg bg-white/20 border border-white/20 text-white">
+</div>
+<div>
+<label class="text-gray-200 text-sm">Email</label>
+<input type="email" placeholder="Enter email"
+class="w-full px-4 py-3 rounded-lg bg-white/20 border border-white/20 text-white">
+</div>
+
+<div>
+<label class="text-gray-200 text-sm">Password</label>
+<input type="password" placeholder="Create password"
+class="w-full px-4 py-3 rounded-lg bg-white/20 border border-white/20 text-white">
+</div>
+
+<button type="button" id="Sing_Up"
+class="w-full py-3 rounded-lg bg-gradient-to-r from-purple-600 to-indigo-600 text-white">
+Create Account
+</button>
+
+<p class="text-center text-gray-300 text-sm">
+Already have account ?
+<a id="showLogin" class="text-purple-400 cursor-pointer">Login</a>
+</p>
+
+</form>
+
+</div>
+
+</section>
+<!-- Desktop sidebar -->
+<section id="Section_buttons"  class="mb-4 flex md:justify-start md:gap-[30px] md:fixed md:top-[83px] md:left-0 md:flex-col justify-between items-center w-[100%] gap-1 md:gap-0 md:w-48 md:h-[calc(100vh-87px)] md:transition-all md:duration-300 md:bg-white/30 md:backdrop-blur-md md:shadow-lg md:rounded-r-2xl md:p-2 md:z-20 md:group md:overflow-y-auto overflow-x-scroll no-scrollbar">
+   
+    <h3 class="hidden md:block text-[20px] font-bold mb-2 flex items-center   md:gap-[20px] w-full md:group">
+        <i class="fa fa-list transition-opacity text-[25px]"></i>
+        <span class="text-[27px] text-bold">Catégories</span>
+    </h3>
+
+    <!-- Existing categories -->
+    <button data-cat="all" class="bg-gray-200 md:bg-white button flex items-center md:w-full gap-2 px-3 py-3 rounded hover:bg-purple-600 text-black transition-all">
+        <i class="fa-solid fa-layer-group text-[25px] text-purple-500"></i>
+        <span class="md:text-[18px] font-semibold overflow-hidden whitespace-nowrap">All</span>
+    </button>
+
+    <button data-cat="Action" class="bg-gray-200 md:bg-white button flex items-center md:w-full gap-2 px-3 py-3 rounded hover:bg-red-600 text-black transition-all">
+        <i class="fa-solid fa-fire text-[25px] text-red-500"></i>
+        <span class="md:text-[18px] font-semibold overflow-hidden whitespace-nowrap">Action</span>
+    </button>
+
+    <button data-cat="RPG" class="bg-gray-200 md:bg-white button flex items-center md:w-full gap-2 px-3 py-3 rounded hover:bg-blue-500 text-black transition-all">
+        <i class="fa-solid fa-hat-wizard text-[25px] text-indigo-500"></i>
+        <span class="md:text-[18px] font-semibold overflow-hidden whitespace-nowrap">RPG</span>
+    </button>
+
+    <button data-cat="FPS" class="bg-gray-200 md:bg-white button flex items-center md:w-full gap-2 px-3 py-3 rounded hover:bg-green-600 text-black transition-all">
+        <i class="fa-solid fa-crosshairs text-[25px] text-green-500"></i>
+        <span class="md:text-[18px] font-semibold overflow-hidden whitespace-nowrap">FPS</span>
+    </button>
+
+    <button data-cat="Sport" class="bg-gray-200 md:bg-white button flex items-center md:w-full gap-2 px-3 py-3 rounded hover:bg-orange-600 text-black transition-all">
+        <i class="fa-solid fa-futbol text-[25px] text-yellow-500"></i>
+        <span class="md:text-[18px] font-semibold overflow-hidden whitespace-nowrap">Sport</span>
+    </button>
+
+    <!-- New categories -->
+    <button data-cat="Horror" class="bg-gray-200 md:bg-white button flex items-center md:w-full gap-2 px-3 py-3 rounded hover:bg-red-700 text-black transition-all">
+        <i class="fa-solid fa-ghost text-[25px] text-red-500"></i>
+        <span class="md:text-[18px] font-semibold overflow-hidden whitespace-nowrap">Horror</span>
+    </button>
+
+    <button data-cat="Puzzle" class="bg-gray-200 md:bg-white button flex items-center md:w-full gap-2 px-3 py-3 rounded hover:bg-purple-700 text-black transition-all">
+        <i class="fa-solid fa-puzzle-piece text-[25px] text-purple-500"></i>
+        <span class="md:text-[18px] font-semibold overflow-hidden whitespace-nowrap">Puzzle</span>
+    </button>
+
+    <button data-cat="Battle Royale" class="bg-gray-200 md:bg-white button flex items-center md:w-full gap-2 px-3 py-3 rounded hover:bg-yellow-700 text-black transition-all">
+        <i class="fa-solid fa-skull-crossbones text-[25px] text-yellow-500"></i>
+        <span class="md:text-[18px] font-semibold overflow-hidden whitespace-nowrap">Battle Royale</span>
+    </button>
+
+    <button data-cat="Sandbox" class="bg-gray-200 md:bg-white button flex items-center md:w-full gap-2 px-3 py-3 rounded hover:bg-orange-700 text-black transition-all">
+        <i class="fa-solid fa-cubes text-[25px] text-orange-500"></i>
+        <span class="md:text-[18px] font-semibold overflow-hidden whitespace-nowrap">Sandbox</span>
+    </button>
+
+    <button data-cat="MOBA" class="bg-gray-200 md:bg-white button flex items-center md:w-full gap-2 px-3 py-3 rounded hover:bg-pink-700 text-black transition-all">
+        <i class="fa-solid fa-users text-[25px] text-pink-500"></i>
+        <span class="md:text-[18px] font-semibold overflow-hidden whitespace-nowrap">MOBA</span>
+    </button>
+
+    <button data-cat="Adventure" class="bg-gray-200 md:bg-white button flex items-center md:w-full gap-2 px-3 py-3 rounded hover:bg-blue-700 text-black transition-all">
+        <i class="fa-solid fa-hiking text-[25px] text-blue-500"></i>
+        <span class="md:text-[18px] font-semibold overflow-hidden whitespace-nowrap">Adventure</span>
+    </button>
+
+    <button data-cat="Simulation" class="bg-gray-200 md:bg-white button flex items-center md:w-full gap-2 px-3 py-3 rounded hover:bg-teal-700 text-black transition-all">
+        <i class="fa-solid fa-cogs text-[25px] text-teal-500"></i>
+        <span class="md:text-[18px] font-semibold overflow-hidden whitespace-nowrap">Simulation</span>
+    </button>
+
+    <button data-cat="Survival" class="bg-gray-200 md:bg-white button flex items-center md:w-full gap-2 px-3 py-3 rounded hover:bg-gray-800 text-black transition-all">
+        <i class="fa-solid fa-heartbeat text-[25px] text-gray-500"></i>
+        <span class="md:text-[18px] font-semibold overflow-hidden whitespace-nowrap">Survival</span>
+    </button>
+
+    <button data-cat="Racing" class="bg-gray-200 md:bg-white button flex items-center md:w-full gap-2 px-3 py-3 rounded hover:bg-indigo-700 text-black transition-all">
+        <i class="fa-solid fa-flag-checkered text-[25px] text-indigo-500"></i>
+        <span class="md:text-[18px] font-semibold overflow-hidden whitespace-nowrap">Racing</span>
+    </button>
+    <!-- New categories not in your original buttons -->
+<button data-cat="Fighting" class="bg-gray-200 md:bg-white button flex items-center md:w-full gap-2 px-3 py-3 rounded hover:bg-red-600 text-black transition-all">
+    <i class="fa-solid fa-fist-raised text-[25px] text-red-500"></i>
+    <span class="md:text-[18px] font-semibold overflow-hidden whitespace-nowrap">Fighting</span>
+</button>
+
+<button data-cat="Platformer" class="bg-gray-200 md:bg-white button flex items-center md:w-full gap-2 px-3 py-3 rounded hover:bg-orange-600 text-black transition-all">
+    <i class="fa-solid fa-person-running text-[25px] text-orange-500"></i>
+    <span class="md:text-[18px] font-semibold overflow-hidden whitespace-nowrap">Platformer</span>
+</button>
+
+<button data-cat="Social Deduction" class="bg-gray-200 md:bg-white button flex items-center md:w-full gap-2 px-3 py-3 rounded hover:bg-pink-600 text-black transition-all">
+    <i class="fa-solid fa-user-secret text-[25px] text-pink-500"></i>
+    <span class="md:text-[18px] font-semibold overflow-hidden  whitespace-nowrap">Deduction</span>
+</button>
+
+<button data-cat="Roguelike" class="bg-gray-200 md:bg-white button flex items-center md:w-full gap-2 px-3 py-3 rounded hover:bg-purple-600 text-black transition-all">
+    <i class="fa-solid fa-dice-d20 text-[25px] text-purple-500"></i>
+    <span class="md:text-[18px] font-semibold overflow-hidden whitespace-nowrap">Roguelike</span>
+</button>
+
+<button data-cat="Indie" class="bg-gray-200 md:bg-white button flex items-center md:w-full gap-2 px-3 py-3 rounded hover:bg-green-600 text-black transition-all">
+    <i class="fa-solid fa-lightbulb text-[25px] text-green-500"></i>
+    <span class="md:text-[18px] font-semibold overflow-hidden whitespace-nowrap">Indie</span>
+</button>
+
+<button data-cat="Metroidvania" class="bg-gray-200 md:bg-white button flex items-center md:w-full gap-2 px-3 py-3 rounded hover:bg-blue-600 text-black transition-all">
+    <i class="fa-solid fa-dragon text-[25px] text-blue-500"></i>
+    <span class="md:text-[18px] font-semibold overflow-hidden whitespace-nowrap">Metroidvania</span>
+</button>
+
+<button data-cat="Tactical" class="bg-gray-200 md:bg-white button flex items-center md:w-full gap-2 px-3 py-3 rounded hover:bg-gray-700 text-black transition-all">
+    <i class="fa-solid fa-shield-halved text-[25px] text-gray-500"></i>
+    <span class="md:text-[18px] font-semibold overflow-hidden whitespace-nowrap">Tactical</span>
+</button>
+
+<button data-cat="Third‑Person Shooter" class="bg-gray-200 md:bg-white button flex items-center md:w-full gap-2 px-3 py-3 rounded hover:bg-red-700 text-black transition-all">
+    <i class="fa-solid fa-bullseye text-[25px] text-red-500"></i>
+    <span class="md:text-[18px] font-semibold overflow-hidden whitespace-nowrap">Shooter</span>
+</button>
+
+<button data-cat="Strategy" class="bg-gray-200 md:bg-white button flex items-center md:w-full gap-2 px-3 py-3 rounded hover:bg-indigo-700 text-black transition-all">
+    <i class="fa-solid fa-chess text-[25px] text-indigo-500"></i>
+    <span class="md:text-[18px] font-semibold overflow-hidden whitespace-nowrap">Strategy</span>
+</button>
+
+</section>
+        <!-- Slider -->
+        <section class="w-[90%] relative">
+          <section id="image_slider" 
+            class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 md:w-[calc(100%-4rem)] md:ml-[8rem]  md:mx-auto transition-all duration-300">
+        </section>
+        </section>
+      
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
+    <script type="module" src="main.js"></script>
+</body>
+</html>
